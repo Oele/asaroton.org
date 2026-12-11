@@ -272,6 +272,8 @@ tbody tr:last-child > * { border-bottom: 0; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5rem; }
 .prose figure { margin-inline: 0; }
 .prose figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; }
+.prose .figures { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.prose .figures figure { flex: 0 1 320px; margin: 0; }
 
 // Documentation rendered from a product repository
 

@@ -14,13 +14,24 @@ It implements the [OAuth 2.0 API](https://spec.matrix.org/latest/client-server-a
 
 The name is Greek: λιθόστρωτον, "paved with stones", a mosaic floor. Source: [Oele/lithostroton](https://github.com/Oele/lithostroton) on GitHub.
 
+<div class="figures">
 <figure>
 <picture>
 <source srcset="/images/sign-in/login-320-dark.png" media="(prefers-color-scheme: dark)">
 <img src="/images/sign-in/login-320.png" width="320" height="640" alt="lithostroton's sign-in page for example.org: username or verified email address, password, a Sign in button, links to reset a forgotten password or create an account, and a button to sign in with an external provider called Example SSO.">
 </picture>
-<figcaption>The sign-in page in a test setup, 320 pixels wide. The pages are plain HTML without scripts, except the optional CAPTCHA step, which loads the chosen provider’s widget.</figcaption>
+<figcaption>Signing in.</figcaption>
 </figure>
+<figure>
+<picture>
+<source srcset="/images/sign-in/consent-320-dark.png" media="(prefers-color-scheme: dark)">
+<img src="/images/sign-in/consent-320.png" width="320" height="1034" alt="lithostroton's page Allow access to your account?: the signed-in account, the application Example Chat with its website, return address and documents, marked as not verified by the server, what the application may do, and Allow and Deny buttons.">
+</picture>
+<figcaption>Allowing an app to use the account.</figcaption>
+</figure>
+</div>
+
+The pages above are from a test setup, 320 pixels wide. They are plain HTML without scripts, except the optional CAPTCHA step, which loads the chosen provider’s widget.
 
 ## Standards it follows
 
@@ -38,6 +49,14 @@ The name is Greek: λιθόστρωτον, "paved with stones", a mosaic floor. 
 ## How QR sign-in works
 
 A device that is already signed in shows a QR code, and the new device scans it. The two devices set up an encrypted channel through a short-lived "rendezvous" mailbox on the homeserver; lithostroton serves that mailbox. The new device then signs in with the device authorization grant. The existing device opens lithostroton's approval page, which shows the same check code as the new device, so the user can compare the two before allowing it. After that, the existing device hands over its encryption secrets through the channel, so the new device is verified immediately.
+
+<figure>
+<picture>
+<source srcset="/images/sign-in/device-confirm-320-dark.png" media="(prefers-color-scheme: dark)">
+<img src="/images/sign-in/device-confirm-320.png" width="320" height="1169" alt="lithostroton's page Sign in a device?: the check code KGGV-NCTV to compare with the new device, the app's name and website marked as unverified, what the device may do, and Allow and Deny buttons.">
+</picture>
+<figcaption>Approving a new device: the user compares the check code before allowing it.</figcaption>
+</figure>
 
 Devices that cannot scan a QR code, such as a TV or a command-line tool, show a code instead. The user enters it on this page (RFC 8628).
 
