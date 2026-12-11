@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="{{ config.extra.theme_light }}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{ config.extra.theme_dark }}" media="(prefers-color-scheme: dark)">
+<title>{% block title %}{{ config.title }}{% endblock title %}</title>
+<meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+<link rel="canonical" href="{{ current_url | safe }}">
+<link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ get_url(path='fonts/roboto-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ get_url(path='/') }}"{% if current_path == "/" %} aria-current="page"{% endif %}>
+      {% include "mark.html" %}{{ config.extra.name }}
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {% for item in config.extra.nav %}
+        {% if item.url is starting_with(pat="http") %}
+        <li><a href="{{ item.url }}">{{ item.name }} <span aria-hidden="true">↗</span></a></li>
+        {% else %}
+        <li><a href="{{ get_url(path=item.url) }}"{% if current_path == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock main %}
+</main>
+<footer class="site-footer">
+  <div class="wrap cols">
+    {% for col in config.extra.footer %}
+    <section aria-labelledby="foot-{{ loop.index }}">
+      <h2 id="foot-{{ loop.index }}">{{ col.title }}</h2>
+      <ul>
+        {% for link in col.links %}
+        {% if link.url is starting_with(pat="http") %}
+        <li><a href="{{ link.url }}">{{ link.name }}</a></li>
+        {% else %}
+        <li><a href="{{ get_url(path=link.url) }}">{{ link.name }}</a></li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  <div class="wrap fine">
+    <p>{{ config.extra.fine | safe }}</p>
+  </div>
+</footer>
+</body>
+</html>

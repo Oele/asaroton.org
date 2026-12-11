@@ -1,0 +1,53 @@
+// asaroton.org: cobalt on marble.
+@import "family";
+
+:root {
+  --ground: #f5f4f0;
+  --ground-2: #e9ecf1;
+  --ground-3: #e3e6ec;
+  --card: #ffffff;
+  --code-ground: #f9fafb;
+  --ink: #1b1f24;
+  --muted: #474d55;
+  --accent: #1f4e9a;
+  --accent-hover: #0f2f66;
+  --on-accent: #ffffff;
+  --rule: #d5d9df;
+  --outline: #6b717a;
+  --tick: #1f4e9a;
+  --band: #1b1f24;
+  --band-ink: #e6e8ec;
+  --band-head: #ffffff;
+  --band-muted: #c5cad3;
+  --band-accent: #8fb4f0;
+  --btn-radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #10141a;
+    --ground-2: #181d25;
+    --ground-3: #141920;
+    --card: #1c222b;
+    --code-ground: #0b0e12;
+    --ink: #e6e8ec;
+    --muted: #b3bac4;
+    --accent: #8fb4f0;
+    --accent-hover: #c4d7f7;
+    --on-accent: #0b1a33;
+    --rule: #2e3642;
+    --outline: #8a919c;
+    --tick: #5b86cf;
+    --band: #181d25;
+    --band-ink: #e6e8ec;
+    --band-head: #ffffff;
+    --band-muted: #c5cad3;
+    --band-accent: #8fb4f0;
+  }
+}
+
+// The mark: four tesserae of an unswept floor, one fallen askew. Also the floor on the home page.
+.mk-a { fill: #1f4e9a; } .mk-b { fill: #5b86cf; } .mk-c { fill: #0f2f66; } .mk-d { fill: #b3542d; } .mk-e { fill: #c9d6ec; }
+@media (prefers-color-scheme: dark) {
+  .mk-a { fill: #5b86cf; } .mk-b { fill: #8fb4f0; } .mk-c { fill: #3a6fc4; } .mk-d { fill: #e07a4f; } .mk-e { fill: #2b3a52; }
+}

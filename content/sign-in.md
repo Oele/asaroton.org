@@ -1,0 +1,81 @@
++++
+title = "Sign-in, built in"
+description = "lithostroton, asaroton's sign-in: an OAuth 2.0 authorization server for Matrix homeservers, in Rust, with QR sign-in and external identity providers. Apache-2.0."
+weight = 6
+
+[extra]
+eyebrow = "Sign-in · lithostroton"
+lede = "Sign-in by the Matrix OAuth 2.0 API, inside the homeserver’s own process, and a library other homeservers can embed."
++++
+
+lithostroton is the sign-in part of asaroton. It is an OAuth 2.0 authorization server for Matrix homeservers, written in Rust, that runs inside the homeserver's own process. It is a separate library under the Apache License 2.0, so other homeservers can embed it too.
+
+It implements the [OAuth 2.0 API](https://spec.matrix.org/latest/client-server-api/#oauth-20-api) of the Matrix Client-Server specification (v1.15 and later). That covers sign-in, registration, consent, tokens and signing in other devices. The homeserver keeps owning users, devices and tokens; lithostroton keeps no copies of them.
+
+The name is Greek: λιθόστρωτον, "paved with stones", a mosaic floor. Source: [Oele/lithostroton](https://github.com/Oele/lithostroton) on GitHub.
+
+<figure>
+<picture>
+<source srcset="/images/sign-in/login-320-dark.png" media="(prefers-color-scheme: dark)">
+<img src="/images/sign-in/login-320.png" width="320" height="640" alt="lithostroton's sign-in page for example.org: username or verified email address, password, a Sign in button, links to reset a forgotten password or create an account, and a button to sign in with an external provider called Example SSO.">
+</picture>
+<figcaption>The sign-in page in a test setup, 320 pixels wide. The pages are plain HTML without scripts.</figcaption>
+</figure>
+
+## Standards it follows
+
+- Matrix Client-Server API, OAuth 2.0 section (spec v1.15 and later), with the unstable MSC2967 scope names that older clients still send.
+- RFC 8414: server metadata, served at `/_matrix/client/v1/auth_metadata`.
+- RFC 7591: dynamic client registration, with the Matrix rules for client metadata and redirect URIs. RFC 8252: native apps (loopback and private-use-scheme redirects).
+- RFC 6749 authorization code grant with PKCE S256 (RFC 7636), always required. Exact redirect-URI matching. `iss` in the response (RFC 9207).
+- Refresh tokens with rotation and replay detection. Token revocation (RFC 7009).
+- RFC 8628: the device authorization grant, for devices that show a code.
+- RFC 9700 (OAuth 2.0 Security Best Current Practice): no implicit grant, no open redirects, CSRF tokens on every form, secrets stored as digests, rate limits.
+- MSC4191: account management. The specification's account-management actions lead to lithostroton's account pages: profile, sessions, password, email addresses, linked identities, confirming a cross-signing reset, and optionally deactivating the account.
+- QR sign-in: MSC4388, and the 2024 revision of MSC4108 that current matrix-rust-sdk releases use.
+- OpenID Connect, for sign-in with an external identity provider.
+
+## How QR sign-in works
+
+A device that is already signed in shows a QR code, and the new device scans it. The two devices set up an encrypted channel through a short-lived "rendezvous" mailbox on the homeserver; lithostroton serves that mailbox. The new device then signs in with the device authorization grant. The existing device opens lithostroton's approval page, which shows the same check code as the new device, so the user can compare the two before allowing it. After that, the existing device hands over its encryption secrets through the channel, so the new device is verified immediately.
+
+<figure>
+<img src="/images/sign-in/device-entry-320.png" width="320" height="640" alt="lithostroton's page Sign in a device: Enter the code your other device shows, a Code field and a Continue button.">
+<figcaption>Signing in a device with the code it shows.</figcaption>
+</figure>
+
+## How external identity providers work
+
+A homeserver can add one or more OpenID Connect providers, such as a company's or a community's single sign-on. lithostroton finds the provider through its discovery document, uses the authorization code grant with PKCE, and checks the signed ID token. Each external identity is linked to exactly one existing Matrix account by its issuer and subject; a changeable claim such as an email address never decides which account it is. Users link or disconnect a provider on their account page after confirming their own password, and the server admin can also link accounts in advance. Signing up with an external provider for an account that does not exist yet is not supported.
+
+## Other features
+
+- Self-registration, off by default. It can require an invitation, a verified email address, a CAPTCHA (Turnstile, hCaptcha or reCAPTCHA v2), a minimum password length and agreement to the server's terms.
+- Email addresses: sign in with a verified email address, and reset a forgotten password by email.
+- Administrator access for admin tools (`urn:synapse:admin:*`). It needs a separate, explicit consent, and only works with the normal browser sign-in, not with codes shown on another device.
+- The pages are plain HTML without scripts, with a dark mode, checked against WCAG 2.2 AA.
+
+## How to embed it
+
+The homeserver implements two Rust traits:
+
+- `Host`: check a password, create a device with its tokens, check a token, refresh, end a session, list devices, and a few more.
+- `Store`: a small key-value interface for lithostroton's own state, such as registered clients and sign-ins in progress. A homeserver keeps it in one table of its own database.
+
+Then it calls `Embedded::start(config, host, store)`, mounts the returned router under a path of its choice, and serves the metadata at `/_matrix/client/v1/auth_metadata`. `lithostroton::testing::check_host` is a set of checks a homeserver can run against its own `Host` implementation. Rust 2024 edition, Rust 1.94 or later. Use it as a git dependency; it is not published on crates.io. lithostroton runs inside a homeserver, not as a separate service.
+
+## Tested with
+
+| What | How | Date |
+|---|---|---|
+| Smaltino (web and Android, matrix-rust-sdk 0.19.1) | QR sign-in end to end in a lab, then on a production server | 2026-11-19 |
+| Element X | QR sign-in on a production server; Element X shows the check code | 2026-11-19 |
+| Element Web 1.12.35 | In a lab: sign-in, registration, reload, token refresh, "Manage account", sign-out revokes the tokens, sign in again, identity reset with a password | 2026-12-08 |
+| matrix-rust-sdk 0.19.1 OAuth client | Automated: registration, authorization code, refresh, sign-out | 2026-12-10 |
+| `oauth2` Rust crate | Automated: device authorization grant, refresh, revocation | 2026-12-10 |
+| Accessibility | axe-core in Chromium on every page, at 320 px width and at 200% text, light and dark: WCAG 2.2 AA | 2026-12-10 |
+| Test suite | About 190 automated unit and integration tests, one or more per security rule | 2026-12-10 |
+
+It has been part of asaroton on two production homeservers since 2026-11-19. External identity providers have so far been tested against a local test provider in the test suite (2026-12-08), not yet with a real provider.
+
+lithostroton was written from the Matrix specification, the proposals behind it and the IETF RFCs. It contains no code from any other implementation of this API, and uses only permissively licensed libraries.

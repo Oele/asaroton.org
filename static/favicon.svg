@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Four tesserae of an unswept floor: three laid, one fallen askew. -->
+  <style>
+    .a { fill: #1f4e9a } .b { fill: #5b86cf } .c { fill: #0f2f66 } .d { fill: #b3542d }
+    @media (prefers-color-scheme: dark) {
+      .a { fill: #5b86cf } .b { fill: #8fb4f0 } .c { fill: #3a6fc4 } .d { fill: #e07a4f }
+    }
+  </style>
+  <rect class="a" x="3" y="3" width="12" height="12" rx="2"/>
+  <rect class="b" x="17" y="3" width="12" height="12" rx="2"/>
+  <rect class="c" x="3" y="17" width="12" height="12" rx="2"/>
+  <rect class="d" x="18.5" y="18.5" width="10" height="10" rx="2" transform="rotate(14 23.5 23.5)"/>
+</svg>

@@ -1,0 +1,68 @@
+base_url = "https://asaroton.org"
+title = "asaroton · A Matrix homeserver in Rust"
+description = "asaroton is a Matrix homeserver written in Rust from scratch: one program and a PostgreSQL database, with calls and sign-in built in. Apache-2.0."
+default_language = "en"
+compile_sass = true
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = true
+
+[slugify]
+anchors = "on"
+
+[extra]
+name = "asaroton"
+theme_light = "#f5f4f0"
+theme_dark = "#10141a"
+room = "#asaroton:cluephone.org"
+room_url = "https://matrix.to/#/#asaroton:cluephone.org"
+
+nav = [
+  { name = "Spec coverage", url = "/spec/" },
+  { name = "Install", url = "/install/" },
+  { name = "Calls", url = "/calls/" },
+  { name = "Sign-in", url = "/sign-in/" },
+  { name = "Admin API", url = "/admin-api/" },
+  { name = "Help", url = "/help/" },
+  { name = "GitHub", url = "https://github.com/Oele/asaroton" },
+]
+
+fine = "No cookies, no trackers. asaroton is open source under the Apache License 2.0. Matrix is an open standard of the Matrix.org Foundation; asaroton is an independent homeserver."
+
+[[extra.footer]]
+title = "asaroton"
+links = [
+  { name = "Install and run", url = "/install/" },
+  { name = "Spec coverage", url = "/spec/" },
+  { name = "Administration API", url = "/admin-api/" },
+  { name = "Support diagnostics", url = "/support-access/" },
+  { name = "Architecture", url = "/architecture/" },
+]
+
+[[extra.footer]]
+title = "The family"
+links = [
+  { name = "Smaltino, the apps", url = "https://smaltino.org/" },
+  { name = "musivum, calls", url = "/calls/" },
+  { name = "lithostroton, sign-in", url = "/sign-in/" },
+  { name = "How it was made", url = "/made/" },
+]
+
+[[extra.footer]]
+title = "Matrix"
+links = [
+  { name = "matrix.org", url = "https://matrix.org/" },
+  { name = "The Matrix specification", url = "https://spec.matrix.org/" },
+  { name = "#asaroton:cluephone.org", url = "https://matrix.to/#/#asaroton:cluephone.org" },
+]
+
+[[extra.footer]]
+title = "Source"
+links = [
+  { name = "Oele/asaroton on GitHub", url = "https://github.com/Oele/asaroton" },
+  { name = "Help and bug reports", url = "/help/" },
+  { name = "Security", url = "/security/" },
+  { name = "This site's source", url = "https://github.com/Oele/asaroton.org" },
+]

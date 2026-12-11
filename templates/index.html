@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block main %}
+{% set x = section.extra %}
+{% set c = load_data(path="data/complement.toml") %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">{{ x.eyebrow }}</p>
+      <h1>{{ x.heading }}</h1>
+      <p class="lede">{{ x.lede }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ get_url(path="/install/") }}">Install asaroton <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="https://github.com/Oele/asaroton">Source on GitHub</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <svg viewBox="0 0 240 200" role="img" aria-label="Square tesserae in blues, laid in rows at the top left, with loose pieces scattered across the floor">
+        <rect class="mk-a" x="10" y="10" width="34" height="34" rx="4"/><rect class="mk-b" x="50" y="10" width="34" height="34" rx="4"/><rect class="mk-c" x="90" y="10" width="34" height="34" rx="4"/><rect class="mk-a" x="130" y="10" width="34" height="34" rx="4"/><rect class="mk-e" x="170" y="10" width="34" height="34" rx="4"/>
+        <rect class="mk-e" x="10" y="50" width="34" height="34" rx="4"/><rect class="mk-a" x="50" y="50" width="34" height="34" rx="4"/><rect class="mk-b" x="90" y="50" width="34" height="34" rx="4"/><rect class="mk-c" x="130" y="50" width="34" height="34" rx="4"/>
+        <rect class="mk-c" x="10" y="90" width="34" height="34" rx="4"/><rect class="mk-e" x="50" y="90" width="34" height="34" rx="4"/><rect class="mk-a" x="90" y="90" width="34" height="34" rx="4"/>
+        <rect class="mk-b" x="10" y="130" width="34" height="34" rx="4"/>
+        <rect class="mk-d" x="182" y="62" width="26" height="26" rx="4" transform="rotate(18 195 75)"/><rect class="mk-b" x="140" y="112" width="22" height="22" rx="4" transform="rotate(-12 151 123)"/><rect class="mk-c" x="196" y="140" width="18" height="18" rx="3" transform="rotate(30 205 149)"/><rect class="mk-e" x="84" y="150" width="20" height="20" rx="3" transform="rotate(-24 94 160)"/><rect class="mk-d" x="150" y="166" width="14" height="14" rx="3" transform="rotate(8 157 173)"/>
+      </svg>
+      <figcaption>{{ x.caption | markdown(inline=true) | safe }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats" aria-label="Where it stands">
+  <ul class="wrap">
+    <li><span class="figure">{% if c.failed == 0 %}0 failed{% else %}{{ c.failed }} failed{% endif %}</span><span class="what"><a href="{{ get_url(path="/spec/") }}#complement">Complement</a>, the Matrix conformance suite: {{ c.tests }} tests and {{ c.subtests }} subtests passed, {{ c.skipped }} skipped ({{ c.date }})</span></li>
+    {% for s in x.stats %}
+    <li><span class="figure">{{ s.figure }}</span><span class="what">{{ s.what }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="stands-title">
+  <div class="wrap split">
+    <div class="wide">
+      <h2 id="stands-title">Where it stands</h2>
+      <div class="flow">{{ section.content | safe }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="does-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="does-title">What it does</h2>
+      <p>What is done, what is not and where asaroton deviates on purpose is in the <a href="{{ get_url(path="/spec/") }}">spec coverage</a>.</p>
+    </div>
+    <div class="grid">
+      {% for f in x.features %}
+      <div class="feature">
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text | markdown(inline=true) | safe }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="built-in-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="built-in-title">Built in</h2></div>
+    <div class="grid-2">
+      {% for p in x.built_in %}
+      <div class="card">
+        <p class="eyebrow">{{ p.eyebrow }}</p>
+        <h3 class="display" style="font-size: 1.8rem; font-weight: 400">{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+        <a class="more" href="{{ get_url(path=p.url) }}">{{ p.more }} <span aria-hidden="true">→</span></a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section dark" aria-labelledby="tested-title">
+  <div class="wrap split">
+    <div class="wide">
+      <h2 id="tested-title">How it is tested</h2>
+      <p>{{ x.tested }}</p>
+      <p><a href="{{ get_url(path="/made/") }}">How it was made <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div>
+      <h3>Talk with us</h3>
+      <p>Join <strong>{{ config.extra.room }}</strong> on Matrix to ask how to run it, what it supports, or whether something is a bug.</p>
+      <p><a href="{{ config.extra.room_url }}">Open the room</a> · <a href="{{ get_url(path="/help/") }}">Help and bug reports</a></p>
+    </div>
+  </div>
+</section>
+{% endblock main %}

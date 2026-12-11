@@ -1,0 +1,9 @@
+public/
+# Made at build time by scripts/import-docs.py from Oele/asaroton
+content/spec.md
+content/install.md
+content/admin-api.md
+content/architecture.md
+content/support-access.md
+content/security.md
+data/
