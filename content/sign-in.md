@@ -61,7 +61,10 @@ A device that is already signed in shows a QR code, and the new device scans it.
 Devices that cannot scan a QR code, such as a TV or a command-line tool, show a code instead. The user enters it on this page (RFC 8628).
 
 <figure>
+<picture>
+<source srcset="/images/sign-in/device-entry-320-dark.png" media="(prefers-color-scheme: dark)">
 <img src="/images/sign-in/device-entry-320.png" width="320" height="640" alt="lithostroton's page Sign in a device: Enter the code your other device shows, a Code field and a Continue button.">
+</picture>
 <figcaption>Signing in a device that shows a code.</figcaption>
 </figure>
 
