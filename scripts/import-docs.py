@@ -135,8 +135,12 @@ def complement(text):
     if not (m and skipped and failed):
         sys.exit("docs/spec-coverage.md: the Complement section no longer reads as expected; "
                  "update complement() in scripts/import-docs.py")
+    asaroton = re.search(r"github\.com/Oele/asaroton/commit/([0-9a-f]{7,40})", section)
+    suite = re.search(r"github\.com/matrix-org/complement/commit/([0-9a-f]{7,40})", section)
     return {"date": m.group(1), "tests": int(m.group(2)), "subtests": int(m.group(3)),
-            "skipped": number(skipped.group(1)), "failed": number(failed.group(1))}
+            "skipped": number(skipped.group(1)), "failed": number(failed.group(1)),
+            "asaroton_revision": asaroton.group(1)[:7] if asaroton else "",
+            "complement_revision": suite.group(1)[:7] if suite else ""}
 
 
 def main():
@@ -176,8 +180,8 @@ def main():
     c = complement((src / "docs/spec-coverage.md").read_text(encoding="utf-8"))
     (site / "data").mkdir(exist_ok=True)
     (site / "data" / "complement.toml").write_text(
-        "".join(f"{k} = {toml_str(v) if isinstance(v, str) else v}\n" for k, v in c.items())
-        + f"commit = {toml_str(full[:7])}\n", encoding="utf-8")
+        "".join(f"{k} = {toml_str(v) if isinstance(v, str) else v}\n" for k, v in c.items()),
+        encoding="utf-8")
     print(f"Complement {c}")
 
 

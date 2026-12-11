@@ -8,7 +8,7 @@ eyebrow = "Voice and video calls · musivum"
 lede = "One program, one configuration file, one thing to upgrade. The clients cannot tell the difference."
 +++
 
-asaroton has voice and video calls built in. Matrix clients such as Element Call and Element X (in Element Web, on Android and on iOS) make calls with MatrixRTC: the call membership goes through the Matrix room, and the audio and video go through a media server that speaks LiveKit's protocol. Usually that means running a separate LiveKit server and a token service next to the homeserver, each with its own configuration, ports and upgrades.
+asaroton has voice and video calls built in. Matrix clients such as Element Call (in Element Web) and Element X (on Android and iOS) make calls with MatrixRTC: the call membership goes through the Matrix room, and the audio and video go through a media server that speaks LiveKit's protocol. Usually that means running a separate LiveKit server and a token service next to the homeserver, each with its own configuration, ports and upgrades.
 
 asaroton does both itself. It issues the call tokens, and it carries the media server inside its own process: **musivum**, a port of LiveKit's server to Rust. One program, one configuration file, one thing to upgrade. The clients cannot tell the difference: they are the same, unchanged clients that work with LiveKit.
 
@@ -30,7 +30,7 @@ All tests ran against musivum, and where it says "against both", also against Li
 
 ### Against LiveKit itself
 
-- **The same 20 checks.** A scripted two-person call with LiveKit's JavaScript SDK (2.24.0) checks 20 things a client sees: joining, simulcast video and audio, switching layers, data messages, active speakers, mute, connection quality, leaving. On 2026-12-11 (at v1.14.0) musivum and LiveKit gave the same result in Chrome (20 of 20) and Firefox (20 of 20), and with all media forced through the TURN relay over UDP and over TLS (21 of 21). Playwright's WebKit gave 17 of 20 on both servers, failing the same three checks.
+- **The same 20 checks.** A scripted two-person call with LiveKit's JavaScript SDK (2.24.0) checks 20 things a client sees: joining, simulcast video and audio, switching layers, data messages, active speakers, mute, connection quality, leaving. On 2026-12-11, at v1.14.0, both servers passed all 20 in Chrome, and Playwright's WebKit gave 17 of 20 on both, failing the same three checks. musivum also passed all of them in Firefox (20 of 20; against both servers on 2026-11-15) and with all media forced through its TURN relay over UDP and over TLS (21 of 21).
 - **On a bad network** (2026-12-11, three runs of each of seven scenarios against both servers): packet loss at random and in bursts, extra delay with jitter, a bandwidth cap and a blackout. musivum was clearly worse in none of them. After loss bursts it froze less often (2 freezes against 4); with 150 ms of extra delay it settled on a lower resolution than LiveKit in two of three runs (180p against 360p).
 - **Under load** (2026-12-11, three runs each, up to 100 viewers of one video and ten four-person calls at once): every viewer received all its media, with no loss and no errors on either server. musivum used 14 MB of memory idle (LiveKit 52 MB) and 60 to 70% of LiveKit's memory at the peak. Its CPU ranged from 28% less than LiveKit's (50 viewers in a room) to 2% more (ten calls of four).
 
@@ -40,5 +40,5 @@ All tests ran against musivum, and where it says "against both", also against Li
 |---|---|
 | 2026-11-14 | Element Call in browsers, two and three people; Element X 26.10.1 on Android in a call with Element Web. From that evening asaroton has carried its calls with musivum in production: from home networks, from Android over mobile data (IPv6 and IPv4) and from iOS. |
 | November 2026 | A 30-minute call (steady frame rate the whole time, memory 41 MB at the start and 47 MB at the end), calls over TCP only, and calls through the TURN relay only. |
-| 2026-12-11 | At LiveKit v1.14.0: Element X on a real iPhone in a call with a browser, video and sound in both directions, twice; Element X on Android, and a three-person browser call. |
+| 2026-12-11 | At LiveKit v1.14.0: Element X on a real iPhone in a call with a browser, twice: video both ways, and the phone's sound reached the browser; Element X on Android, and a three-person browser call. |
 | 2026-12-11 | LiveKit's own client libraries for web (JavaScript 2.24.0), Android (2.30.0) and iOS (Swift 2.21.0, in the simulator and on a real iPhone), in the call tests of a Matrix app built on them; LiveKit's Rust SDK (0.11), in an encrypted call. |

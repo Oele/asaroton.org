@@ -5,7 +5,7 @@ sort_by = "weight"
 
 [extra]
 eyebrow = "Matrix homeserver · Rust · Apache-2.0"
-heading = "A Matrix homeserver that never sweeps an event away."
+heading = "A Matrix homeserver, written in Rust from scratch."
 lede = "asaroton speaks the current Matrix specification and is one program and a PostgreSQL database. Voice and video calls can run in the same program: the media server is built in."
 caption = "The *asarotos oikos*, the “unswept floor”, was an ancient mosaic that shows everything that ever fell on it. A homeserver never sweeps an event away either."
 tested = "Unit and database tests; end-to-end checks that run real servers against scripted clients and other homeservers, with two-server federation tests and calls with browsers and Element X; and Complement, the conformance suite Synapse is tested with, run again before every change goes in."
@@ -26,7 +26,7 @@ text = "Device keys, cross-signing, key backup and dehydrated devices. The serve
 
 [[extra.features]]
 title = "Federation"
-text = "Full checks on authorisation and state, faster (partial-state) joins, backfill and server ACLs."
+text = "Full checks on authorisation and state, backfill and server ACLs; answers other servers’ faster (partial-state) joins."
 
 [[extra.features]]
 title = "Bridges"

@@ -19,7 +19,7 @@ The name is Greek: λιθόστρωτον, "paved with stones", a mosaic floor. 
 <source srcset="/images/sign-in/login-320-dark.png" media="(prefers-color-scheme: dark)">
 <img src="/images/sign-in/login-320.png" width="320" height="640" alt="lithostroton's sign-in page for example.org: username or verified email address, password, a Sign in button, links to reset a forgotten password or create an account, and a button to sign in with an external provider called Example SSO.">
 </picture>
-<figcaption>The sign-in page in a test setup, 320 pixels wide. The pages are plain HTML without scripts.</figcaption>
+<figcaption>The sign-in page in a test setup, 320 pixels wide. The pages are plain HTML without scripts, except the optional CAPTCHA step, which loads the chosen provider’s widget.</figcaption>
 </figure>
 
 ## Standards it follows
@@ -39,9 +39,11 @@ The name is Greek: λιθόστρωτον, "paved with stones", a mosaic floor. 
 
 A device that is already signed in shows a QR code, and the new device scans it. The two devices set up an encrypted channel through a short-lived "rendezvous" mailbox on the homeserver; lithostroton serves that mailbox. The new device then signs in with the device authorization grant. The existing device opens lithostroton's approval page, which shows the same check code as the new device, so the user can compare the two before allowing it. After that, the existing device hands over its encryption secrets through the channel, so the new device is verified immediately.
 
+Devices that cannot scan a QR code, such as a TV or a command-line tool, show a code instead. The user enters it on this page (RFC 8628).
+
 <figure>
 <img src="/images/sign-in/device-entry-320.png" width="320" height="640" alt="lithostroton's page Sign in a device: Enter the code your other device shows, a Code field and a Continue button.">
-<figcaption>Signing in a device with the code it shows.</figcaption>
+<figcaption>Signing in a device that shows a code.</figcaption>
 </figure>
 
 ## How external identity providers work
@@ -53,7 +55,7 @@ A homeserver can add one or more OpenID Connect providers, such as a company's o
 - Self-registration, off by default. It can require an invitation, a verified email address, a CAPTCHA (Turnstile, hCaptcha or reCAPTCHA v2), a minimum password length and agreement to the server's terms.
 - Email addresses: sign in with a verified email address, and reset a forgotten password by email.
 - Administrator access for admin tools (`urn:synapse:admin:*`). It needs a separate, explicit consent, and only works with the normal browser sign-in, not with codes shown on another device.
-- The pages are plain HTML without scripts, with a dark mode, checked against WCAG 2.2 AA.
+- The pages are plain HTML without scripts, except the optional CAPTCHA step, which loads the chosen provider's widget. They have a dark mode and are checked against WCAG 2.2 AA.
 
 ## How to embed it
 
