@@ -48,10 +48,9 @@ jobs:
         with:
           path: public
 
-  # Deploys only from main, and only once the repository variable PAGES_LIVE is "true":
-  # the maintainer sets it when the site goes live.
+  # Deploys from main only; pull requests are built but not published.
   deploy:
-    if: github.ref == 'refs/heads/main' && vars.PAGES_LIVE == 'true'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
