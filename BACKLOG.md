@@ -2,9 +2,9 @@
 
 ## Before going live
 
-- [ ] Reviews: asaroton (home, help, the generated documentation pages), musivum (`/calls/`), lithostroton
-      (`/sign-in/`), every agent (`/made/`).
-- [ ] The maintainer's go. Then: Pages source "GitHub Actions", repository variable `PAGES_LIVE=true`.
+- [x] Reviews: asaroton, musivum, lithostroton, vermiculatum, smaltino. 2026-12-12.
+- [x] The maintainer's go (2026-12-12). The PAGES_LIVE gate is removed from the workflow.
+- [ ] The maintainer: Pages source "GitHub Actions" and the custom domain (the agent's token cannot change Pages).
 - [ ] DNS by the maintainer (apex A/AAAA to GitHub Pages, `www` CNAME), domain verified in GitHub, Enforce HTTPS.
 
 ## Later
