@@ -24,6 +24,8 @@ A separate LiveKit server still works, for anyone who prefers it. How to set up 
 
 musivum is a port: its design and most of its logic come from LiveKit's server, translated to Rust file by file by an AI agent, with LiveKit's own tests ported alongside and every release compared against LiveKit's.
 
+Security problems in musivum: please don't open an issue. Use "Report a vulnerability" under the [Security tab](https://github.com/Oele/musivum/security) of Oele/musivum. See [SECURITY.md](https://github.com/Oele/musivum/blob/main/SECURITY.md).
+
 ## How it is tested
 
 All tests ran against musivum, and where it says "against both", also against LiveKit's own server on the same machine, with the same clients. The figures are in musivum's repository: [port status and test results](https://github.com/Oele/musivum/blob/main/docs/port-status.md), [load tests](https://github.com/Oele/musivum/tree/main/tests/load) and [network tests](https://github.com/Oele/musivum/tree/main/tests/netem).
