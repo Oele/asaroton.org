@@ -44,6 +44,8 @@ jobs:
         run: python3 scripts/import-docs.py _asaroton
       - name: Build
         run: zola build
+      - name: Make the site's own links root-relative
+        run: python3 -I scripts/relative-links.py public
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: public

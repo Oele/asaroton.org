@@ -9,7 +9,7 @@
       <h1>{{ x.heading }}</h1>
       <p class="lede">{{ x.lede }}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="{{ get_url(path="/install/") }}">Install asaroton <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="{{ get_url(path="/install/", trailing_slash=true) }}">Install asaroton <span aria-hidden="true">→</span></a>
         <a class="btn btn-secondary" href="https://github.com/Oele/asaroton">Source on GitHub</a>
       </div>
     </div>
@@ -28,7 +28,7 @@
 
 <section class="stats" aria-label="Where it stands">
   <ul class="wrap">
-    <li><span class="figure">{% if c.failed == 0 %}0 failed{% else %}{{ c.failed }} failed{% endif %}</span><span class="what"><a href="{{ get_url(path="/spec/") }}#complement">Complement</a>, the Matrix conformance suite: {{ c.tests }} tests and {{ c.subtests }} subtests passed, {{ c.skipped }} skipped ({{ c.date }})</span></li>
+    <li><span class="figure">{% if c.failed == 0 %}0 failed{% else %}{{ c.failed }} failed{% endif %}</span><span class="what"><a href="{{ get_url(path="/spec/", trailing_slash=true) }}#complement">Complement</a>, the Matrix conformance suite: {{ c.tests }} tests and {{ c.subtests }} subtests passed, {{ c.skipped }} skipped ({{ c.date }})</span></li>
     {% for s in x.stats %}
     <li><span class="figure">{{ s.figure }}</span><span class="what">{{ s.what }}</span></li>
     {% endfor %}
@@ -48,7 +48,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="does-title">What it does</h2>
-      <p>What is done, what is not and where asaroton deviates on purpose is in the <a href="{{ get_url(path="/spec/") }}">spec coverage</a>.</p>
+      <p>What is done, what is not and where asaroton deviates on purpose is in the <a href="{{ get_url(path="/spec/", trailing_slash=true) }}">spec coverage</a>.</p>
     </div>
     <div class="grid">
       {% for f in x.features %}
@@ -70,7 +70,7 @@
         <p class="eyebrow">{{ p.eyebrow }}</p>
         <h3 class="display" style="font-size: 1.8rem; font-weight: 400">{{ p.title }}</h3>
         <p>{{ p.text }}</p>
-        <a class="more" href="{{ get_url(path=p.url) }}">{{ p.more }} <span aria-hidden="true">→</span></a>
+        <a class="more" href="{{ get_url(path=p.url, trailing_slash=p.url is ending_with(pat="/")) }}">{{ p.more }} <span aria-hidden="true">→</span></a>
       </div>
       {% endfor %}
     </div>
@@ -82,12 +82,12 @@
     <div class="wide">
       <h2 id="tested-title">How it is tested</h2>
       <p>{{ x.tested }}</p>
-      <p><a href="{{ get_url(path="/made/") }}">How it was made <span aria-hidden="true">→</span></a></p>
+      <p><a href="{{ get_url(path="/made/", trailing_slash=true) }}">How it was made <span aria-hidden="true">→</span></a></p>
     </div>
     <div>
       <h3>Talk with us</h3>
       <p>Join <strong>{{ config.extra.room }}</strong> on Matrix to ask how to run it, what it supports, or whether something is a bug.</p>
-      <p><a href="{{ config.extra.room_url }}">Open the room</a> · <a href="{{ get_url(path="/help/") }}">Help and bug reports</a></p>
+      <p><a href="{{ config.extra.room_url }}">Open the room</a> · <a href="{{ get_url(path="/help/", trailing_slash=true) }}">Help and bug reports</a></p>
     </div>
   </div>
 </section>

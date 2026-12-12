@@ -27,7 +27,7 @@
         {% if item.url is starting_with(pat="http") %}
         <li><a href="{{ item.url }}">{{ item.name }} <span aria-hidden="true">↗</span></a></li>
         {% else %}
-        <li><a href="{{ get_url(path=item.url) }}"{% if current_path == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+        <li><a href="{{ get_url(path=item.url, trailing_slash=item.url is ending_with(pat="/")) }}"{% if current_path == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
         {% endif %}
         {% endfor %}
       </ul>
@@ -47,7 +47,7 @@
         {% if link.url is starting_with(pat="http") %}
         <li><a href="{{ link.url }}">{{ link.name }}</a></li>
         {% else %}
-        <li><a href="{{ get_url(path=link.url) }}">{{ link.name }}</a></li>
+        <li><a href="{{ get_url(path=link.url, trailing_slash=link.url is ending_with(pat="/")) }}">{{ link.name }}</a></li>
         {% endif %}
         {% endfor %}
       </ul>
