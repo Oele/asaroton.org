@@ -1,12 +1,12 @@
 +++
 title = "asaroton"
-description = "asaroton is a Matrix homeserver written in Rust from scratch: one program and a PostgreSQL database, with calls and sign-in built in. Apache-2.0."
+description = "asaroton is a Matrix homeserver written in Rust from scratch: one program and a database (PostgreSQL; SQLite and MySQL 8.4 as pilots), with calls and sign-in built in. Apache-2.0."
 sort_by = "weight"
 
 [extra]
 eyebrow = "Matrix homeserver · Rust · Apache-2.0"
 heading = "A Matrix homeserver, written in Rust from scratch."
-lede = "asaroton speaks the current Matrix specification and is one program and a PostgreSQL database. Voice and video calls can run in the same program: the media server is built in."
+lede = "asaroton speaks the current Matrix specification and is one program and a database: PostgreSQL, with SQLite and MySQL 8.4 as pilots in separate builds. Voice and video calls can run in the same program: the media server is built in."
 caption = "The *asarotos oikos*, the “unswept floor”, was an ancient mosaic that shows everything that ever fell on it. A homeserver never sweeps an event away either."
 tested = "Unit and database tests; end-to-end checks that run real servers against scripted clients and other homeservers, with two-server federation tests and calls with browsers and Element X; and Complement, the conformance suite Synapse is tested with, run again before every change goes in."
 
@@ -58,3 +58,5 @@ more = "How sign-in works"
 asaroton is young: its first commit is from 25 October 2026. Since then it has run two small homeservers that federate with the rest of the Matrix network, one of them moved over from Synapse with all its history, and people use them every day with Element Web, Element X, Smaltino and other clients.
 
 It has not yet been run with many users, and nobody outside the project has operated it yet. Expect rough edges, and read the [install guide](@/install.md) before trusting it with data you cannot lose.
+
+Storage in SQLite or MySQL 8.4 (not MariaDB) is a pilot, in builds of its own, tested since 6 December 2026 in CI and in nightly lab runs. No server runs on it in production yet, and Complement, the federation tests, the deployment scripts and the Synapse importer use PostgreSQL only. To try it, see [SQLite and MySQL storage pilots](https://github.com/Oele/asaroton/blob/main/scripts/README.md#sqlite-and-mysql-storage-pilots).
