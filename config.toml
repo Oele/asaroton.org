@@ -39,6 +39,7 @@ links = [
   { name = "Administration API", url = "/admin-api/" },
   { name = "Support diagnostics", url = "/support-access/" },
   { name = "Architecture", url = "/architecture/" },
+  { name = "Link previews, for publishers", url = "/preview-fetcher/" },
 ]
 
 [[extra.footer]]

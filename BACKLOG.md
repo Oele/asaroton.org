@@ -10,6 +10,8 @@
 
 ## Later
 
+- [ ] `/preview-fetcher/`: add the exact User-Agent string once asaroton has settled it (now the page names only
+      the `asaroton-url-preview` token).
 - [ ] An "Open in Smaltino" button beside "Open the room", once smaltino has room links (`matrix:` and
       links.smaltino.org); smaltino will say when. matrix.to does not list Smaltino.
 - [ ] A repository_dispatch token so the product repos can trigger a rebuild (the maintainer's call); until then
