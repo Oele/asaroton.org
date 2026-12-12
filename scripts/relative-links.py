@@ -4,7 +4,7 @@
 Zola writes every internal link, image and stylesheet as an absolute https URL
 from base_url. Root-relative links keep the site whole however it is reached
 (http or https, apex or www), for instance while GitHub Pages is still waiting
-for its certificate. The canonical link stays absolute.
+for its certificate. The canonical link and the Open Graph tags stay absolute.
 
 Usage: relative-links.py [public-dir]   (the domain is read from public/CNAME)
 """
@@ -15,7 +15,7 @@ import sys
 public = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "public")
 domain = (public / "CNAME").read_text().strip()
 origin = re.escape(f"https://{domain}/")
-attr = re.compile(rf'\b(href|src|srcset|content)="{origin}')
+attr = re.compile(rf'\b(href|src|srcset)="{origin}')
 home = re.compile(rf'\bhref="https://{re.escape(domain)}"')
 canonical = re.compile(r'<link rel="canonical"[^>]*>')
 

@@ -16,6 +16,8 @@ anchors = "on"
 name = "asaroton"
 theme_light = "#f5f4f0"
 theme_dark = "#10141a"
+og_image = "images/og.jpg"
+og_image_alt = "asaroton: “A Matrix homeserver, written in Rust from scratch.” Beside it, square tesserae in blues, with loose pieces scattered."
 room = "#asaroton:cluephone.org"
 room_url = "https://matrix.to/#/#asaroton:cluephone.org"
 
