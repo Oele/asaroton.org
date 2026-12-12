@@ -14,7 +14,8 @@ asaroton is a Matrix homeserver. When someone writes a message with a link, thei
 
 It is not a crawler. Every fetch is caused by a person who posted or typed that link in a chat. It does not follow links from page to page, it does not index anything, and it does not fetch on a schedule.
 
-Anyone can run an asaroton homeserver, and the fetch comes from the homeserver of the person who shared the link, so the addresses it comes from differ from server to server. Recognise it by its User-Agent, which contains `asaroton-url-preview`; the version in it changes with releases. The operator of a homeserver can switch previews off.
+Anyone can run an asaroton homeserver, and the fetch comes from the homeserver of the person who shared the link, so the addresses it comes from differ from server to server. Recognise it by its User-Agent, which contains `asaroton-url-preview`, for example
+`Mozilla/5.0 (compatible; asaroton-url-preview-bot/0.1.0; +https://asaroton.org/preview-fetcher/)`. The version in it changes with releases. The operator of a homeserver can switch previews off.
 
 ## What it fetches
 
