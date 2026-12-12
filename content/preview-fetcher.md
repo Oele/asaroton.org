@@ -20,8 +20,8 @@ Anyone can run an asaroton homeserver, and the fetch comes from the homeserver o
 ## What it fetches
 
 - One `GET` of the linked address. It follows a few redirects at most, and every hop must be a public address, never a private or internal network.
-- From an HTML page it reads at most the first 1 MiB and uses only the metadata in the `<head>`: Open Graph tags (`og:title`, `og:description`, `og:image` and the like), `<title>` and `<meta name="description">`. It does not run JavaScript and loads no stylesheets, scripts or other files.
-- If the page names an `og:image`, it fetches that one image as well, up to 10 MiB. A link straight to an image fetches that image, up to the same size.
+- From an HTML page it reads at most the first 1 MiB and uses only its metadata: Open Graph tags (`og:title`, `og:description`, `og:image` and the like); where those are missing, `twitter:` card tags or schema.org data in JSON-LD; and `<title>` and `<meta name="description">`. It does not run JavaScript and loads no stylesheets, scripts or other files.
+- If the page names a preview image, it fetches that one image as well, up to 10 MiB. A link straight to an image fetches that image, up to the same size.
 - Each request has a 15-second timeout.
 
 ## What it keeps
@@ -39,7 +39,7 @@ Anyone can run an asaroton homeserver, and the fetch comes from the homeserver o
 
 ## Letting it in, or keeping it out
 
-- To give asaroton users previews of your pages, let requests with this User-Agent through to the page’s `<head>`, as you do for other chat-preview fetchers.
+- To give asaroton users previews of your pages, let requests with this User-Agent through to the page and its metadata, as you do for other chat-preview fetchers.
 - To refuse, answer with an error status such as 403. asaroton then shows no preview, and does not try again within the hour.
 
 Questions: ask in [#asaroton:cluephone.org](https://matrix.to/#/#asaroton:cluephone.org) on Matrix, or see the [GitHub repository](https://github.com/Oele/asaroton).
