@@ -1,12 +1,12 @@
 +++
-title = "asaroton"
-description = "asaroton is a Matrix homeserver written in Rust from scratch: one program and a database (PostgreSQL; SQLite and MySQL 8.4 as pilots), with calls and sign-in built in. Apache-2.0."
+title = "Asaroton"
+description = "Asaroton is a Matrix homeserver written in Rust from scratch: one program and a database (PostgreSQL; SQLite and MySQL 8.4 as pilots), with calls and sign-in built in. Apache-2.0."
 sort_by = "weight"
 
 [extra]
 eyebrow = "Matrix homeserver · Rust · Apache-2.0"
 heading = "A Matrix homeserver, written in Rust from scratch."
-lede = "asaroton speaks the current Matrix specification and is one program and a database: PostgreSQL, with SQLite and MySQL 8.4 as pilots in separate builds. Voice and video calls can run in the same program: the media server is built in."
+lede = "Asaroton speaks the current Matrix specification and is one program and a database: PostgreSQL, with SQLite and MySQL 8.4 as pilots in separate builds. Voice and video calls can run in the same program: the media server is built in."
 caption = "The *asarotos oikos*, the “unswept floor”, was an ancient mosaic that shows everything that ever fell on it. A homeserver never sweeps an event away either."
 tested = "Unit and database tests; end-to-end checks that run real servers against scripted clients and other homeservers, with two-server federation tests and calls with browsers and Element X; and Complement, the conformance suite Synapse is tested with, run again before every change goes in."
 
@@ -41,21 +41,21 @@ title = "Administration"
 text = "Accounts, devices, rooms, reports, media, federation, registration tokens, rate limits, message retention, and an importer from a Synapse database."
 
 [[extra.built_in]]
-eyebrow = "Calls: musivum"
+eyebrow = "Calls: Musivum"
 title = "Calls without a separate media server"
-text = "asaroton issues the call tokens and carries the media server inside its own process: musivum, a port of LiveKit’s server to Rust. One program, one configuration file, one thing to upgrade. It works with Element Call and Element X, unchanged. A separate LiveKit server still works."
+text = "Asaroton issues the call tokens and carries the media server inside its own process: Musivum, a port of LiveKit’s server to Rust. One program, one configuration file, one thing to upgrade. It works with Element Call and Element X, unchanged. A separate LiveKit server still works."
 url = "/calls/"
 more = "How calls work"
 
 [[extra.built_in]]
-eyebrow = "Sign-in: lithostroton"
+eyebrow = "Sign-in: Lithostroton"
 title = "Sign-in by the Matrix OAuth 2.0 API"
 text = "An OAuth 2.0 server inside the homeserver, with QR sign-in and sign-in through an external identity provider. It is a separate Apache-2.0 library, so other homeservers can embed it too."
 url = "/sign-in/"
 more = "How sign-in works"
 +++
 
-asaroton is young: its first commit is from 25 October 2026. Since then it has run two small homeservers that federate with the rest of the Matrix network, one of them moved over from Synapse with all its history, and people use them every day with Element Web, Element X, Smaltino and other clients.
+Asaroton is young: its first commit is from 25 October 2026. Since then it has run two small homeservers that federate with the rest of the Matrix network, one of them moved over from Synapse with all its history, and people use them every day with Element Web, Element X, Smaltino and other clients.
 
 It has not yet been run with many users, and nobody outside the project has operated it yet. Expect rough edges, and read the [install guide](@/install.md) before trusting it with data you cannot lose.
 

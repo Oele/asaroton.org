@@ -1,20 +1,20 @@
 +++
 title = "The link-preview fetcher"
-description = "For publishers: what asaroton's link-preview fetcher is, what it fetches and keeps, what it does not do, and how to let it in or keep it out."
+description = "For publishers: what Asaroton's link-preview fetcher is, what it fetches and keeps, what it does not do, and how to let it in or keep it out."
 weight = 85
 
 [extra]
 eyebrow = "For publishers"
-lede = "When someone shares a link in a Matrix chat, their homeserver may fetch the page once to show a preview: a title, a short description and a picture. This page says what asaroton’s fetcher does when it visits your site."
+lede = "When someone shares a link in a Matrix chat, their homeserver may fetch the page once to show a preview: a title, a short description and a picture. This page says what Asaroton’s fetcher does when it visits your site."
 +++
 
 ## What it is
 
-asaroton is a Matrix homeserver. When someone writes a message with a link, their chat app may ask their own homeserver for a preview of that link, and the homeserver fetches the page to make it.
+Asaroton is a Matrix homeserver. When someone writes a message with a link, their chat app may ask their own homeserver for a preview of that link, and the homeserver fetches the page to make it.
 
 It is not a crawler. Every fetch is caused by a person who posted or typed that link in a chat. It does not follow links from page to page, it does not index anything, and it does not fetch on a schedule.
 
-Anyone can run an asaroton homeserver, and the fetch comes from the homeserver of the person who shared the link, so the addresses it comes from differ from server to server. Recognise it by its User-Agent, which contains `asaroton-url-preview`, for example
+Anyone can run an Asaroton homeserver, and the fetch comes from the homeserver of the person who shared the link, so the addresses it comes from differ from server to server. Recognise it by its User-Agent, which contains `asaroton-url-preview`, for example
 `Mozilla/5.0 (compatible; asaroton-url-preview-bot/0.1.0; +https://asaroton.org/preview-fetcher/)`. The version in it changes with releases. The operator of a homeserver can switch previews off.
 
 ## What it fetches
@@ -39,7 +39,7 @@ Anyone can run an asaroton homeserver, and the fetch comes from the homeserver o
 
 ## Letting it in, or keeping it out
 
-- To give asaroton users previews of your pages, let requests with this User-Agent through to the page and its metadata, as you do for other chat-preview fetchers.
-- To refuse, answer with an error status such as 403. asaroton then shows no preview, and does not try again within the hour.
+- To give Asaroton users previews of your pages, let requests with this User-Agent through to the page and its metadata, as you do for other chat-preview fetchers.
+- To refuse, answer with an error status such as 403. Asaroton then shows no preview, and does not try again within the hour.
 
 Questions: ask in [#asaroton:cluephone.org](https://matrix.to/#/#asaroton:cluephone.org) on Matrix, or see the [GitHub repository](https://github.com/Oele/asaroton).

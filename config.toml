@@ -1,6 +1,6 @@
 base_url = "https://asaroton.org"
-title = "asaroton · A Matrix homeserver in Rust"
-description = "asaroton is a Matrix homeserver written in Rust from scratch: one program and a database (PostgreSQL; SQLite and MySQL 8.4 as pilots), with calls and sign-in built in. Apache-2.0."
+title = "Asaroton · A Matrix homeserver in Rust"
+description = "Asaroton is a Matrix homeserver written in Rust from scratch: one program and a database (PostgreSQL; SQLite and MySQL 8.4 as pilots), with calls and sign-in built in. Apache-2.0."
 default_language = "en"
 compile_sass = true
 build_search_index = false
@@ -13,11 +13,11 @@ smart_punctuation = true
 anchors = "on"
 
 [extra]
-name = "asaroton"
+name = "Asaroton"
 theme_light = "#f5f4f0"
 theme_dark = "#10141a"
 og_image = "images/og.jpg"
-og_image_alt = "asaroton: “A Matrix homeserver, written in Rust from scratch.” Beside it, square tesserae in blues, with loose pieces scattered."
+og_image_alt = "Asaroton: “A Matrix homeserver, written in Rust from scratch.” Beside it, square tesserae in blues, with loose pieces scattered."
 room = "#asaroton:cluephone.org"
 room_url = "https://matrix.to/#/#asaroton:cluephone.org"
 
@@ -31,10 +31,10 @@ nav = [
   { name = "GitHub", url = "https://github.com/Oele/asaroton" },
 ]
 
-fine = "No cookies, no trackers. asaroton is open source under the Apache License 2.0. Matrix is an open standard of the Matrix.org Foundation; asaroton is an independent homeserver."
+fine = "No cookies, no trackers. Asaroton is open source under the Apache License 2.0. Matrix is an open standard of the Matrix.org Foundation; Asaroton is an independent homeserver."
 
 [[extra.footer]]
-title = "asaroton"
+title = "Asaroton"
 links = [
   { name = "Install and run", url = "/install/" },
   { name = "Spec coverage", url = "/spec/" },
@@ -48,8 +48,8 @@ links = [
 title = "The family"
 links = [
   { name = "Smaltino, the apps", url = "https://smaltino.org/" },
-  { name = "musivum, calls", url = "/calls/" },
-  { name = "lithostroton, sign-in", url = "/sign-in/" },
+  { name = "Musivum, calls", url = "/calls/" },
+  { name = "Lithostroton, sign-in", url = "/sign-in/" },
   { name = "How it was made", url = "/made/" },
 ]
 

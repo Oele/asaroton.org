@@ -1,6 +1,6 @@
 +++
 title = "Help"
-description = "Where to ask questions about asaroton, how to report a bug, and how to report a security problem."
+description = "Where to ask questions about Asaroton, how to report a bug, and how to report a security problem."
 weight = 7
 
 [extra]
@@ -13,7 +13,7 @@ Join [#asaroton:cluephone.org](https://matrix.to/#/#asaroton:cluephone.org) on M
 
 ## Bugs and feature requests
 
-Open an issue on GitHub: [Oele/asaroton/issues](https://github.com/Oele/asaroton/issues). Say what you did, what you expected and what happened, which commit you run, and which client and homeserver were on the other side. Logs help: asaroton logs one line per request; leave out access tokens and other people's data.
+Open an issue on GitHub: [Oele/asaroton/issues](https://github.com/Oele/asaroton/issues). Say what you did, what you expected and what happened, which commit you run, and which client and homeserver were on the other side. Logs help: Asaroton logs one line per request; leave out access tokens and other people's data.
 
 ## Security problems
 
