@@ -103,3 +103,7 @@ Then it calls `Embedded::start(config, host, store)`, mounts the returned router
 It has been part of asaroton on two production homeservers since 2026-11-19. External identity providers have so far been tested against a local test provider in the test suite (2026-12-08), not yet with a real provider.
 
 lithostroton was written from the Matrix specification, the proposals behind it and the IETF RFCs. It contains no code from any other implementation of this API, and uses only permissively licensed libraries.
+
+## Security problems
+
+Please don't open an issue. Use "Report a vulnerability" under the [Security tab](https://github.com/Oele/lithostroton/security) of Oele/lithostroton. See [SECURITY.md](https://github.com/Oele/lithostroton/blob/main/SECURITY.md).
