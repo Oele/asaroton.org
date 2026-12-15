@@ -6,7 +6,7 @@ sort_by = "weight"
 [extra]
 eyebrow = "Matrix homeserver · Rust · Apache-2.0"
 heading = "A Matrix homeserver, written in Rust from scratch."
-lede = "Asaroton speaks the current Matrix specification and is one program and a database: PostgreSQL, with SQLite and MySQL 8.4 as pilots in separate builds. Voice and video calls can run in the same program: the media server is built in."
+lede = "Asaroton speaks the current [Matrix](https://matrix.org/) specification and is one program and a database: PostgreSQL, with SQLite and MySQL 8.4 as pilots in separate builds. Voice and video calls can run in the same program: the media server is built in."
 caption = "The *asarotos oikos*, the “unswept floor”, was an ancient mosaic that shows everything that ever fell on it. A homeserver never sweeps an event away either."
 tested = "Unit and database tests; end-to-end checks that run real servers against scripted clients and other homeservers, with two-server federation tests and calls with browsers and Element X; and Complement, the conformance suite Synapse is tested with, run again before every change goes in."
 
