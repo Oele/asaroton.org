@@ -12,12 +12,6 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Status — Wacht, 2026-12-17. The maintainer has not decided whether to enable the triggers.
   - Next — Keep the daily builds. If approved, coordinate the triggers with the two projects and test both builds.
 
-## Tracked by Smaltino
-
-`smaltino:kamerlinks` covers the “Open in Smaltino” buttons on both sites. Smaltino verifies
-both rooms on Android and iOS before Emblema publishes the buttons (local branch `room-links`)
-and checks both live homepages.
-
 ## Done
 
 - [x] Skeleton, home (asaroton's text; Complement figure read from `docs/spec-coverage.md`), `/calls/`
@@ -27,3 +21,5 @@ and checks both live homepages.
 - [x] The repository's website field points to the site (the maintainer's yes). 2026-12-12.
 - [x] `emblema:preview-fetcher` — `/preview-fetcher/` explains the oEmbed fallback (Asaroton `dbada97`, wording
       checked by asaroton: it follows one JSON oEmbed link, redirects can add requests). 2026-12-18.
+- [x] `smaltino:kamerlinks` (Smaltino's entry): "Open in Smaltino" beside "Open the room" on the home page, via
+      links.smaltino.org. Smaltino confirmed Android 1796; checked live at 320 and 1280 px. 2026-12-18.
