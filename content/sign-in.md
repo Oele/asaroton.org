@@ -43,7 +43,7 @@ The pages above are from a test setup, 320 pixels wide. They are plain HTML with
 - RFC 8628: the device authorization grant, for devices that show a code.
 - RFC 9700 (OAuth 2.0 Security Best Current Practice): no implicit grant, no open redirects, CSRF tokens on every form, secrets stored as digests, rate limits.
 - MSC4191: account management. The specification's account-management actions lead to Lithostroton's account pages: profile, sessions, password, email addresses, linked identities, confirming a cross-signing reset, and optionally deactivating the account.
-- QR sign-in: MSC4388, and the 2024 revision of MSC4108 that current matrix-rust-sdk releases use.
+- QR sign-in: MSC4388 and the 2024 revision of MSC4108. matrix-rust-sdk 0.21 and later choose MSC4388 when the server offers it, and MSC4108 otherwise.
 - OpenID Connect, for sign-in with an external identity provider.
 
 ## How QR sign-in works
@@ -97,8 +97,9 @@ Then it calls `Embedded::start(config, host, store)`, mounts the returned router
 | Element Web 1.12.35 | In a lab: sign-in, registration, reload, token refresh, "Manage account", sign-out revokes the tokens, sign in again, identity reset with a password | 2026-12-08 |
 | matrix-rust-sdk 0.19.1 OAuth client | Automated: registration, authorization code, refresh, sign-out | 2026-12-10 |
 | `oauth2` Rust crate | Automated: device authorization grant, refresh, revocation | 2026-12-10 |
+| matrix-rust-sdk 0.21.0 | Automated, against Lithostroton's test host: registration, authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 with the code shown on the new and on the existing device; the new device receives the cross-signing keys from the existing device | 2026-12-18 |
 | Accessibility | axe-core in Chromium on every page, at 320 px width and at 200% text, light and dark: WCAG 2.2 AA | 2026-12-10 |
-| Test suite | About 190 automated unit and integration tests, one or more per security rule | 2026-12-10 |
+| Test suite | About 210 automated unit and integration tests, one or more per security rule | 2026-12-18 |
 
 It has been part of Asaroton on two production homeservers since 2026-11-19. External identity providers have so far been tested against a local test provider in the test suite (2026-12-08), not yet with a real provider.
 
