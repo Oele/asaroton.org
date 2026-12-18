@@ -11,7 +11,7 @@ caption = "The *asarotos oikos*, the “unswept floor”, was an ancient mosaic 
 tested = "Unit and database tests; end-to-end checks that run real servers against scripted clients and other homeservers, with two-server federation tests and calls with browsers and Element X; and Complement, the conformance suite Synapse is tested with, run again before every change goes in."
 
 stats = [
-  { figure = "v1.19", what = "Matrix specification. New rooms are version 12; rooms of every version from 1 to 12 can be joined." },
+  { figure = "v1.20", what = "Matrix specification. New rooms are version 12; rooms of every version from 1 to 12 can be joined." },
   { figure = "2 servers", what = "in daily use, federating with the rest of the Matrix network; one moved over from Synapse with all its history" },
   { figure = "Oct 2026", what = "first commit, on 25 October. Young software: read the install guide first." },
 ]

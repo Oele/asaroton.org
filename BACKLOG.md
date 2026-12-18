@@ -11,10 +11,6 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — The two Pages workflows already accept `repository_dispatch` and rebuild daily.
   - Status — Wacht, 2026-12-17. The maintainer has not decided whether to enable the triggers.
   - Next — Keep the daily builds. If approved, coordinate the triggers with the two projects and test both builds.
-- [ ] `emblema:matrix-1.20` — The home page's spec figure says v1.19.
-  - Source — Matrix 1.20 was released on 2026-12-17; Asaroton's `docs/spec-coverage.md` still targets v1.19.
-  - Status — Wacht, 2026-12-18. Asaroton puts v1.20 into `/versions` and its spec coverage first.
-  - Next — Then change the figure in `content/_index.md` (the spec page itself is generated).
 - [ ] `emblema:musivum-1.14.1` — `/calls/` says Musivum is at LiveKit v1.14.0.
   - Source — Musivum moved its pin to LiveKit v1.14.1 on 2026-12-18; Asaroton still builds with a Musivum
     revision at v1.14.0 (`4f335f7`).
@@ -33,3 +29,5 @@ Record what is blocking a waiting item. On closure, record the verification resu
       checked by asaroton: it follows one JSON oEmbed link, redirects can add requests). 2026-12-18.
 - [x] `smaltino:kamerlinks` (Smaltino's entry): "Open in Smaltino" beside "Open the room" on the home page, via
       links.smaltino.org. Smaltino confirmed Android 1796; checked live at 320 and 1280 px. 2026-12-18.
+- [x] `emblema:matrix-1.20` — The home page's spec figure says v1.20: Asaroton lists v1.20 in `/versions` since
+      2026-12-18 (`789f844`) and its spec coverage targets v1.20. 2026-12-18.
