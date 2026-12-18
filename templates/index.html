@@ -87,7 +87,11 @@
     <div>
       <h3>Talk with us</h3>
       <p>Join <strong>{{ config.extra.room }}</strong> on Matrix to ask how to run it, what it supports, or whether something is a bug.</p>
-      <p><a href="{{ config.extra.room_url }}">Open the room</a> · <a href="{{ get_url(path="/help/", trailing_slash=true) }}">Help and bug reports</a></p>
+      <p class="actions">
+        <a href="{{ config.extra.room_url }}">Open the room</a>
+        <a href="https://links.smaltino.org/#/{{ config.extra.room | replace(from="#", to="%23") }}">Open in Smaltino</a>
+        <a href="{{ get_url(path="/help/", trailing_slash=true) }}">Help and bug reports</a>
+      </p>
     </div>
   </div>
 </section>
