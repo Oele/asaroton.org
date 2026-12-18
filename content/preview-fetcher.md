@@ -19,9 +19,11 @@ Anyone can run an Asaroton homeserver, and the fetch comes from the homeserver o
 
 ## What it fetches
 
-- One `GET` of the linked address. It follows a few redirects at most, and every hop must be a public address, never a private or internal network.
-- From an HTML page it reads at most the first 1 MiB and uses only its metadata: Open Graph tags (`og:title`, `og:description`, `og:image` and the like); where those are missing, `twitter:` card tags or schema.org data in JSON-LD; and `<title>` and `<meta name="description">`. From JSON-LD it takes the headline of an article, or the name of a product, video and the like, never the publisher’s own name. It does not run JavaScript and loads no stylesheets, scripts or other files.
-- If the page names a preview image, it fetches that one image as well, up to 10 MiB. A link straight to an image fetches that image, up to the same size.
+- The fetcher sends a `GET` to the linked address and follows at most a few redirects. By default, every request and redirect must lead to a public address.
+- It reads up to 1 MiB from the start of the HTML. It looks for Open Graph tags such as `og:title`, `og:description` and `og:image`, then fills gaps from `twitter:` card tags and schema.org data in JSON-LD. When choosing a title from JSON-LD, it looks for the article headline or the name of a product or video and skips the publisher’s name. It does not run JavaScript or load scripts or stylesheets.
+- If the title or image is still missing, the fetcher can follow one JSON oEmbed link: the first one the page advertises (`<link rel="alternate" type="application/json+oembed" href="…">`). Redirects on the way can add requests. It reads at most 64 KiB of the answer and uses only `title`, `thumbnail_url` and `provider_name` to fill gaps.
+- As a final fallback for the title and description, it uses the page’s `<title>` and `<meta name="description">`.
+- The fetcher downloads one preview image if available, up to 10 MiB. The same limit applies to a link straight to an image.
 - Each request has a 15-second timeout.
 
 ## What it keeps
