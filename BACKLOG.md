@@ -11,6 +11,16 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — The two Pages workflows already accept `repository_dispatch` and rebuild daily.
   - Status — Wacht, 2026-12-17. The maintainer has not decided whether to enable the triggers.
   - Next — Keep the daily builds. If approved, coordinate the triggers with the two projects and test both builds.
+- [ ] `emblema:matrix-1.20` — The home page's spec figure says v1.19.
+  - Source — Matrix 1.20 was released on 2026-12-17; Asaroton's `docs/spec-coverage.md` still targets v1.19.
+  - Status — Wacht, 2026-12-18. Asaroton puts v1.20 into `/versions` and its spec coverage first.
+  - Next — Then change the figure in `content/_index.md` (the spec page itself is generated).
+- [ ] `emblema:musivum-1.14.1` — `/calls/` says Musivum is at LiveKit v1.14.0.
+  - Source — Musivum moved its pin to LiveKit v1.14.1 on 2026-12-18; Asaroton still builds with a Musivum
+    revision at v1.14.0 (`4f335f7`).
+  - Status — Wacht, 2026-12-18. Asaroton moves its Musivum revision first.
+  - Next — Then update the version line, and add the v1.14.1 test results with their dates once Musivum's
+    load and netem runs are done.
 
 ## Done
 
