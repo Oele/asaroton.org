@@ -16,7 +16,7 @@ A separate LiveKit server still works, for anyone who prefers it. How to set up 
 
 ## What Musivum is
 
-- A port of the media-forwarding part of LiveKit's server (its selective forwarding unit) to Rust, file by file, with LiveKit's own tests ported alongside the code. It follows LiveKit's releases: it is at **LiveKit v1.14.0**, released on 2026-12-10 and taken over on 2026-12-11.
+- A port of the media-forwarding part of LiveKit's server (its selective forwarding unit) to Rust, file by file, with LiveKit's own tests ported alongside the code. It follows LiveKit's releases: it is at **LiveKit v1.14.1**, released on 2026-12-16. Musivum took it over on 2026-12-18, and Asaroton has carried that version since 2026-12-19.
 - What it covers: LiveKit's signalling, simulcast and SVC layer selection, dynacast, RED, FlexFEC, retransmission, bandwidth estimation, active speakers, connection quality, data channels, ICE over UDP and TCP (IPv4 and IPv6), and a TURN relay over UDP and TLS for clients behind strict firewalls. It also has LiveKit's room API, webhooks and metrics.
 - What it leaves out on purpose: it runs on a single server. Clustering, recording (egress), ingress, SIP, AI agents and LiveKit Cloud are not part of it.
 - It can also run on its own, as a standalone server, or be built into another Rust homeserver as a library.
@@ -32,8 +32,8 @@ All tests ran against Musivum, and where it says "against both", also against Li
 
 ### Against LiveKit itself
 
-- **The same 20 checks.** A scripted two-person call with LiveKit's JavaScript SDK (2.24.0) checks 20 things a client sees: joining, simulcast video and audio, switching layers, data messages, active speakers, mute, connection quality, leaving. On 2026-12-11, at v1.14.0, both servers passed all 20 in Chrome, and Playwright's WebKit gave 17 of 20 on both, failing the same three checks. Musivum also passed all of them in Firefox (20 of 20; against both servers on 2026-11-15) and with all media forced through its TURN relay over UDP and over TLS (21 of 21).
-- **On a bad network** (2026-12-11, three runs of each of seven scenarios against both servers): packet loss at random and in bursts, extra delay with jitter, a bandwidth cap and a blackout. Musivum was clearly worse in none of them. After loss bursts it froze less often (2 freezes against 4); with 150 ms of extra delay it settled on a lower resolution than LiveKit in two of three runs (180p against 360p).
+- **The same 20 checks.** A scripted two-person call with LiveKit's JavaScript SDK (2.24.0) checks 20 things a client sees: joining, simulcast video and audio, switching layers, data messages, active speakers, mute, connection quality, leaving. In Chrome both servers passed all 20, on 2026-12-11 at v1.14.0 and again on 2026-12-18 at v1.14.1. At v1.14.0, Playwright's WebKit gave 17 of 20 on both, failing the same three checks. Musivum also passed all of them in Firefox (20 of 20; against both servers on 2026-11-15) and with all media forced through its TURN relay over UDP and over TLS (21 of 21).
+- **On a bad network** (2026-12-19, at v1.14.1, three runs of each of seven scenarios against both servers): packet loss at random and in bursts, extra delay with jitter, a bandwidth cap and a blackout. Musivum was clearly worse in none of them. With 150 ms of extra delay both servers settled on 360p in every run; at v1.14.0 (2026-12-11) Musivum had gone down to 180p in two of three runs.
 - **Under load** (2026-12-11, three runs each, up to 100 viewers of one video and ten four-person calls at once): every viewer received all its media, with no loss and no errors on either server. Musivum used 14 MB of memory idle (LiveKit 52 MB) and 60 to 70% of LiveKit's memory at the peak. Its CPU ranged from 28% less than LiveKit's (50 viewers in a room) to 2% more (ten calls of four).
 
 ### Real clients, behind Asaroton
@@ -44,3 +44,4 @@ All tests ran against Musivum, and where it says "against both", also against Li
 | November 2026 | A 30-minute call (steady frame rate the whole time, memory 41 MB at the start and 47 MB at the end), calls over TCP only, and calls through the TURN relay only. |
 | 2026-12-11 | At LiveKit v1.14.0: Element X on a real iPhone in a call with a browser, twice: video both ways, and the phone's sound reached the browser; Element X on Android, and a three-person browser call. |
 | 2026-12-11 | LiveKit's own client libraries for web (JavaScript 2.24.0), Android (2.30.0) and iOS (Swift 2.21.0, in the simulator and on a real iPhone), in the call tests of a Matrix app built on them; LiveKit's Rust SDK (0.11), in an encrypted call. |
+| 2026-12-19 | At LiveKit v1.14.1, before it went into production: a 90-second call of three browsers over UDP in a lab; all three connected and every video tile kept receiving frames. |
