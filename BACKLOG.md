@@ -11,11 +11,6 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — The two Pages workflows already accept `repository_dispatch` and rebuild daily.
   - Status — Wacht, 2026-12-17. The maintainer has not decided whether to enable the triggers.
   - Next — Keep the daily builds. If approved, coordinate the triggers with the two projects and test both builds.
-- [ ] `emblema:musivum-1.14.1` — `/calls/` at LiveKit v1.14.1.
-  - Source — Musivum took v1.14.1 over on 2026-12-18; Asaroton carries it since 2026-12-19 (`b060c62`,
-    Musivum `dbe1099`). The version line, the 20 checks, the bad-network runs and a lab row are updated.
-  - Status — Wacht, 2026-12-19. Musivum measures the CPU under load at v1.14.1 again.
-  - Next — Replace the load results (still v1.14.0) once Musivum's port status has them.
 
 ## Done
 
@@ -30,3 +25,5 @@ Record what is blocking a waiting item. On closure, record the verification resu
       links.smaltino.org. Smaltino confirmed Android 1796; checked live at 320 and 1280 px. 2026-12-18.
 - [x] `emblema:matrix-1.20` — The home page's spec figure says v1.20: Asaroton lists v1.20 in `/versions` since
       2026-12-18 (`789f844`) and its spec coverage targets v1.20. 2026-12-18.
+- [x] `emblema:musivum-1.14.1` — `/calls/` at LiveKit v1.14.1: version line, the 20 checks, the bad-network runs
+      (medians confirmed by musivum), a lab row, and the load runs of 2026-12-20 (Musivum `4d103f7`'s port status). 2026-12-20.
