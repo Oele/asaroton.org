@@ -7,10 +7,7 @@ Use `Open` (accepted), `Bezig` (in progress), `Wacht` (waiting), `Controleren` (
 or `Afgerond` (closed). Update the date, next step and shared index when an entry changes.
 Record what is blocking a waiting item. On closure, record the verification result or reason.
 
-- [ ] `emblema:rebuilds` — Rebuild both websites when the source projects change.
-  - Source — The two Pages workflows already accept `repository_dispatch` and rebuild daily.
-  - Status — Bezig, 2026-12-21. The maintainer approved direct rebuilds with a token.
-  - Next — The maintainer creates a fine-grained token with only Actions write on the two site repos. Test it on both sites, then have the Asaroton and Smaltino sessions start a site build after a push that changes the imported files. The daily builds stay as a fallback.
+None.
 
 ## Done
 
@@ -27,3 +24,8 @@ Record what is blocking a waiting item. On closure, record the verification resu
       2026-12-18 (`789f844`) and its spec coverage targets v1.20. 2026-12-18.
 - [x] `emblema:musivum-1.14.1` — `/calls/` at LiveKit v1.14.1: version line, the 20 checks, the bad-network runs
       (medians confirmed by musivum), a lab row, and the load runs of 2026-12-20 (Musivum `4d103f7`'s port status). 2026-12-20.
+- [x] `emblema:rebuilds` — Both sites rebuild when their sources change. The maintainer's fine-grained token
+      (only Actions write on the two site repos; contents write refused, 403) starts `pages.yml` by
+      workflow_dispatch; tested on both sites (runs 50854431140, 50854385941). The Asaroton and Smaltino sessions have
+      the command to start it after a push that changes the imported files; the unused `repository_dispatch`
+      trigger is gone and the daily build stays as the fallback. Token expires 2027-03-21. 2026-12-21.

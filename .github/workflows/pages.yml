@@ -5,11 +5,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  # The documentation pages are made from Oele/asaroton at build time: rebuild every day so they follow it.
+  # The documentation pages are made from Oele/asaroton at build time. Its session starts this workflow (workflow_dispatch) after a push
+  # that changes those files, with a token that may only run Actions here; the daily build is the fallback.
   schedule:
     - cron: "23 4 * * *"
-  repository_dispatch:
-    types: [asaroton-docs]
 
 permissions:
   contents: read
