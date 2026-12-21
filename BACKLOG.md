@@ -9,8 +9,8 @@ Record what is blocking a waiting item. On closure, record the verification resu
 
 - [ ] `emblema:rebuilds` — Rebuild both websites when the source projects change.
   - Source — The two Pages workflows already accept `repository_dispatch` and rebuild daily.
-  - Status — Wacht, 2026-12-17. The maintainer has not decided whether to enable the triggers.
-  - Next — Keep the daily builds. If approved, coordinate the triggers with the two projects and test both builds.
+  - Status — Bezig, 2026-12-21. The maintainer approved direct rebuilds with a token.
+  - Next — The maintainer creates a fine-grained token with only Actions write on the two site repos. Test it on both sites, then have the Asaroton and Smaltino sessions start a site build after a push that changes the imported files. The daily builds stay as a fallback.
 
 ## Done
 
