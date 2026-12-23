@@ -37,6 +37,7 @@ fine = "No cookies, no trackers. Asaroton is open source under the Apache Licens
 title = "Asaroton"
 links = [
   { name = "Install and run", url = "/install/" },
+  { name = "Storage", url = "/storage/" },
   { name = "Spec coverage", url = "/spec/" },
   { name = "Administration API", url = "/admin-api/" },
   { name = "Support diagnostics", url = "/support-access/" },

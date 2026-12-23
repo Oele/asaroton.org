@@ -6,7 +6,7 @@ sort_by = "weight"
 [extra]
 eyebrow = "Matrix homeserver · Rust · Apache-2.0"
 heading = "A Matrix homeserver, written in Rust from scratch."
-lede = "Asaroton speaks the current [Matrix](https://matrix.org/) specification and is one program and a database: PostgreSQL, with SQLite and MySQL 8.4 as pilots in separate builds. Voice and video calls can run in the same program: the media server is built in."
+lede = "Asaroton speaks the current [Matrix](https://matrix.org/) specification and is one program and a database: PostgreSQL, with SQLite and MySQL 8.4 as pilots. Voice and video calls can run in the same program: the media server is built in."
 caption = "The *asarotos oikos*, the “unswept floor”, was an ancient mosaic that shows everything that ever fell on it. A homeserver never sweeps an event away either."
 tested = "Unit and database tests; end-to-end checks that run real servers against scripted clients and other homeservers, with two-server federation tests and calls with browsers and Element X; and Complement, the conformance suite Synapse is tested with, run again before every change goes in."
 
@@ -59,4 +59,4 @@ Asaroton is young: its first commit is from 25 October 2026. Since then it has r
 
 It has not yet been run with many users, and nobody outside the project has operated it yet. Expect rough edges, and read the [install guide](@/install.md) before trusting it with data you cannot lose.
 
-Storage in SQLite or MySQL 8.4 (not MariaDB) is a pilot, in builds of its own, tested in CI on every change since 7 December 2026. No server runs on it in production yet, and Complement, the federation tests, the deployment scripts and the Synapse importer use PostgreSQL only. To try it, see [SQLite and MySQL storage pilots](https://github.com/Oele/asaroton/blob/main/scripts/README.md#sqlite-and-mysql-storage-pilots).
+Every build can also keep its data in SQLite or MySQL 8.4 (not MariaDB). Both are still pilots: they have been tested in CI on every change since 7 December 2026, but no server runs on them in production yet. A homeserver can [move from one database to another](@/install.md#moving-to-another-database), and a Synapse homeserver can move into any of the three. See [Storage](@/storage.md).
