@@ -99,6 +99,7 @@ Then it calls `Embedded::start(config, host, store)`, mounts the returned router
 | `oauth2` Rust crate | Automated: device authorization grant, refresh, revocation | 2026-12-10 |
 | matrix-rust-sdk 0.21.0 | Automated, against Lithostroton's test host: registration, authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 with the code shown on the new and on the existing device; the new device receives the cross-signing keys from the existing device | 2026-12-18 |
 | matrix-rust-sdk 0.21.0 and `oauth2` | Automated, against an Asaroton lab server running the current release, with a fresh account: registration, authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 with the code on the new and on the existing device; afterwards the existing device sees the new device as cross-signed. Device authorization grant and revocation with `oauth2` | 2026-12-18 |
+| matrix-rust-sdk 0.21.0 | Automated, against an Asaroton lab server on each storage in turn, PostgreSQL, SQLite and MySQL 8.4 (the last two in pilot builds): authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 | 2026-12-23 |
 | Accessibility | axe-core in Chromium on every page, at 320 px width and at 200% text, light and dark: WCAG 2.2 AA | 2026-12-10 |
 | Test suite | About 210 automated unit and integration tests, one or more per security rule | 2026-12-18 |
 
