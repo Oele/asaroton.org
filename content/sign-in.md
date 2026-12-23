@@ -37,7 +37,7 @@ The pages above are from a test setup, 320 pixels wide. They are plain HTML with
 
 - Matrix Client-Server API, OAuth 2.0 section (spec v1.15 and later), with the unstable MSC2967 scope names that older clients still send.
 - RFC 8414: server metadata, served at `/_matrix/client/v1/auth_metadata`.
-- RFC 7591: dynamic client registration, with the Matrix rules for client metadata and redirect URIs. RFC 8252: native apps (loopback and private-use-scheme redirects).
+- RFC 7591: dynamic client registration, with the Matrix rules for client metadata and redirect URIs. A registration that nobody signs in with expires after 30 days. RFC 8252: native apps (loopback and private-use-scheme redirects).
 - RFC 6749 authorization code grant with PKCE S256 (RFC 7636), always required. Exact redirect-URI matching. `iss` in the response (RFC 9207).
 - Refresh tokens with rotation and replay detection. Token revocation (RFC 7009).
 - RFC 8628: the device authorization grant, for devices that show a code.
