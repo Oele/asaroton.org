@@ -59,4 +59,4 @@ Asaroton is young: its first commit is from 25 October 2026. Since then it has r
 
 It has not yet been run with many users, and nobody outside the project has operated it yet. Expect rough edges, and read the [install guide](@/install.md) before trusting it with data you cannot lose.
 
-Storage in SQLite or MySQL 8.4 (not MariaDB) is a pilot, in builds of its own, tested since 6 December 2026 in CI and in nightly lab runs. No server runs on it in production yet, and Complement, the federation tests, the deployment scripts and the Synapse importer use PostgreSQL only. To try it, see [SQLite and MySQL storage pilots](https://github.com/Oele/asaroton/blob/main/scripts/README.md#sqlite-and-mysql-storage-pilots).
+Storage in SQLite or MySQL 8.4 (not MariaDB) is a pilot, in builds of its own, tested in CI on every change since 7 December 2026. No server runs on it in production yet, and Complement, the federation tests, the deployment scripts and the Synapse importer use PostgreSQL only. To try it, see [SQLite and MySQL storage pilots](https://github.com/Oele/asaroton/blob/main/scripts/README.md#sqlite-and-mysql-storage-pilots).
