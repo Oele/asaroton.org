@@ -45,3 +45,4 @@ All tests ran against Musivum, and where it says "against both", also against Li
 | 2026-12-11 | At LiveKit v1.14.0: Element X on a real iPhone in a call with a browser, twice: video both ways, and the phone's sound reached the browser; Element X on Android, and a three-person browser call. |
 | 2026-12-11 | LiveKit's own client libraries for web (JavaScript 2.24.0), Android (2.30.0) and iOS (Swift 2.21.0, in the simulator and on a real iPhone), in the call tests of a Matrix app built on them; LiveKit's Rust SDK (0.11), in an encrypted call. |
 | 2026-12-19 | At LiveKit v1.14.1, before it went into production: a 90-second call of three browsers over UDP in a lab; all three connected and every video tile kept receiving frames. |
+| 2026-12-23 | At LiveKit v1.14.1, in a lab: Element Web 1.12.38 (Element Call) in a three-person call; a camera turned off and on again and a shared screen were seen by the others. |
