@@ -42,6 +42,19 @@ DOCS = {
                     "How to report a vulnerability in asaroton.", 60, 2),
 }
 
+# repository path -> a first paragraph for readers of the site, put before the document's own text
+INTROS = {
+    "docs/admin-api.md":
+        "Asaroton is not Synapse, so why does this page keep naming it? The Matrix specification says how "
+        "homeservers talk to apps and to each other, but leaves most of a server's administration to each "
+        "server. Synapse, the most widely used Matrix homeserver, has its own administration API for that, "
+        "and the usual admin tools are written for it. Asaroton answers the same API at the same addresses "
+        "(`/_synapse/admin/…`), so that those tools can manage Asaroton too, such as the web interface "
+        "[Ketesa](https://github.com/etkecc/ketesa), and so that people who move over from Synapse find the "
+        "API they know. You don't need Synapse to use it. This page lists what each part does in Asaroton, "
+        "and [where it differs](#contract-differences-for-administration-clients).",
+}
+
 FENCE = re.compile(r"^\s*(```|~~~)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 INLINE_LINK = re.compile(r"(\]\()([^)\s]+)((?:\s+\"[^\"]*\")?\))")
@@ -155,6 +168,8 @@ def main():
     for source, (page, title, description, weight, depth) in DOCS.items():
         text = (src / source).read_text(encoding="utf-8")
         heading, body = convert(text, source)
+        if source in INTROS:
+            body = INTROS[source] + "\n\n" + body
         front = [
             "+++",
             f"title = {toml_str(title)}",
