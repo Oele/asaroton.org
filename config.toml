@@ -1,6 +1,6 @@
 base_url = "https://asaroton.org"
 title = "Asaroton · A Matrix homeserver in Rust"
-description = "Asaroton is a Matrix homeserver written in Rust from scratch: one program and a database (PostgreSQL; SQLite and MySQL 8.4 as pilots), with calls and sign-in built in. Apache-2.0."
+description = "Asaroton is a Matrix homeserver written in Rust from scratch: one program and a database (PostgreSQL, SQLite or MySQL 8.4), with calls and sign-in built in. Apache-2.0."
 default_language = "en"
 compile_sass = true
 build_search_index = false

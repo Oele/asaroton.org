@@ -47,8 +47,8 @@ DOCS = {
 # repository path -> a first paragraph for readers of the site, put before the document's own text
 INTROS = {
     "docs/storage.md":
-        "SQLite and MySQL 8.4 are still pilots: they have been tested in CI on every change since 7 December "
-        "2026, but no server runs on them in production yet. PostgreSQL is what Asaroton's own servers use.",
+        "All three databases on this page are supported and tested in CI on every change. Asaroton's own servers "
+        "use PostgreSQL; no server runs on SQLite or MySQL in production yet.",
     "docs/admin-api.md":
         "Asaroton is not Synapse, so why does this page keep naming it? The Matrix specification says how "
         "homeservers talk to apps and to each other, but leaves most of a server's administration to each "
