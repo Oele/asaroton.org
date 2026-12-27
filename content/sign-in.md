@@ -25,13 +25,13 @@ The name is Greek: λιθόστρωτον, "paved with stones", a mosaic floor. 
 <figure>
 <picture>
 <source srcset="/images/sign-in/consent-320-dark.png" media="(prefers-color-scheme: dark)">
-<img src="/images/sign-in/consent-320.png" width="320" height="1034" alt="Lithostroton's page Allow access to your account?: the signed-in account, the application Example Chat with its website, return address and documents, marked as not verified by the server, what the application may do, and Allow and Deny buttons.">
+<img src="/images/sign-in/consent-320.png" width="320" height="868" alt="Lithostroton's page Sign in to this app?: the signed-in account, the app Example Chat with its website, return address and documents, marked as not verified by the server, what the app can do then, when to cancel, and Sign in and Cancel buttons.">
 </picture>
-<figcaption>Allowing an app to use the account.</figcaption>
+<figcaption>Signing in to an app.</figcaption>
 </figure>
 </div>
 
-The pages above are from a test setup, 320 pixels wide. They are plain HTML without scripts, except the optional CAPTCHA step, which loads the chosen provider’s widget.
+The pages above are from a test setup, 320 pixels wide. They are plain HTML without scripts, except the optional CAPTCHA step, which loads the chosen provider’s widget. They are in English and in Dutch, and follow the language of the browser; for any other language they are in English.
 
 ## Standards it follows
 
@@ -53,7 +53,7 @@ A device that is already signed in shows a QR code, and the new device scans it.
 <figure>
 <picture>
 <source srcset="/images/sign-in/device-confirm-320-dark.png" media="(prefers-color-scheme: dark)">
-<img src="/images/sign-in/device-confirm-320.png" width="320" height="1169" alt="Lithostroton's page Sign in a device?: the check code KGGV-NCTV to compare with the new device, the app's name and website marked as unverified, what the device may do, and Allow and Deny buttons.">
+<img src="/images/sign-in/device-confirm-320.png" width="320" height="1169" alt="Lithostroton's page Sign in a device?: the check code SBNH-PNZH to compare with the new device, the app's name and website marked as unverified, what the device may do, and Allow and Deny buttons.">
 </picture>
 <figcaption>Approving a new device: the user compares the check code before allowing it.</figcaption>
 </figure>
@@ -101,7 +101,7 @@ Then it calls `Embedded::start(config, host, store)`, mounts the returned router
 | matrix-rust-sdk 0.21.0 and `oauth2` | Automated, against an Asaroton lab server running the current release, with a fresh account: registration, authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 with the code on the new and on the existing device; afterwards the existing device sees the new device as cross-signed. Device authorization grant and revocation with `oauth2` | 2026-12-18 |
 | matrix-rust-sdk 0.21.0 | Automated, against an Asaroton lab server on each storage in turn, PostgreSQL, SQLite and MySQL 8.4: authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 | 2026-12-23 |
 | Accessibility | axe-core in Chromium on every page, at 320 px width and at 200% text, light and dark: WCAG 2.2 AA | 2026-12-10 |
-| Test suite | About 210 automated unit and integration tests, one or more per security rule | 2026-12-18 |
+| Test suite | About 230 automated unit and integration tests, one or more per security rule | 2026-12-27 |
 
 It has been in use on a production homeserver, as part of Asaroton, since 2026-11-19. External identity providers have so far been tested against a local test provider in the test suite (2026-12-08), not yet with a real provider.
 
