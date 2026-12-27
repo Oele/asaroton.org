@@ -12,7 +12,7 @@ tested = "Unit and database tests; end-to-end checks that run real servers again
 
 stats = [
   { figure = "v1.20", what = "Matrix specification. New rooms are version 12; rooms of every version from 1 to 12 can be joined." },
-  { figure = "2 servers", what = "in daily use, federating with the rest of the Matrix network; one moved over from Synapse with all its history" },
+  { figure = "1 server", what = "in daily use, federating with the rest of the Matrix network; it moved over from Synapse with all its history" },
   { figure = "Oct 2026", what = "first commit, on 25 October. Young software: read the install guide first." },
 ]
 
@@ -55,7 +55,7 @@ url = "/sign-in/"
 more = "How sign-in works"
 +++
 
-Asaroton is young: its first commit is from 25 October 2026. Since then it has run two small homeservers that federate with the rest of the Matrix network, one of them moved over from Synapse with all its history, and people use them every day with Element Web, Element X, Smaltino and other clients.
+Asaroton is young: its first commit is from 25 October 2026. It runs one small homeserver that federates with the rest of the Matrix network and was moved over from Synapse with all its history. People use it every day with Element Web, Element X, Smaltino and other clients. A second server is there for testing.
 
 It has not yet been run with many users, and nobody outside the project has operated it yet. Expect rough edges, and read the [install guide](@/install.md) before trusting it with data you cannot lose.
 

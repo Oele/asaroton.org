@@ -103,7 +103,7 @@ Then it calls `Embedded::start(config, host, store)`, mounts the returned router
 | Accessibility | axe-core in Chromium on every page, at 320 px width and at 200% text, light and dark: WCAG 2.2 AA | 2026-12-10 |
 | Test suite | About 210 automated unit and integration tests, one or more per security rule | 2026-12-18 |
 
-It has been part of Asaroton on two production homeservers since 2026-11-19. External identity providers have so far been tested against a local test provider in the test suite (2026-12-08), not yet with a real provider.
+It has been in use on a production homeserver, as part of Asaroton, since 2026-11-19. External identity providers have so far been tested against a local test provider in the test suite (2026-12-08), not yet with a real provider.
 
 Lithostroton was written from the Matrix specification, the proposals behind it and the IETF RFCs. It contains no code from any other implementation of this API, and uses only permissively licensed libraries.
 
