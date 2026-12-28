@@ -25,7 +25,7 @@ The name is Greek: λιθόστρωτον, "paved with stones", a mosaic floor. 
 <figure>
 <picture>
 <source srcset="/images/sign-in/consent-320-dark.png" media="(prefers-color-scheme: dark)">
-<img src="/images/sign-in/consent-320.png" width="320" height="868" alt="Lithostroton's page Sign in to this app?: the signed-in account, the app Example Chat with its website, return address and documents, marked as not verified by the server, what the app can do then, when to cancel, and Sign in and Cancel buttons.">
+<img src="/images/sign-in/consent-320.png" width="320" height="868" alt="Lithostroton's page Sign in to this app?: the signed-in account, the app Example Chat with its website, return address and documents, a note that the name and website are what the app says about itself, what the app can do then, when to go on and when to cancel, and Sign in and Cancel buttons.">
 </picture>
 <figcaption>Signing in to an app.</figcaption>
 </figure>
@@ -48,12 +48,12 @@ The pages above are from a test setup, 320 pixels wide. They are plain HTML with
 
 ## How QR sign-in works
 
-A device that is already signed in shows a QR code, and the new device scans it. The two devices set up an encrypted channel through a short-lived "rendezvous" mailbox on the homeserver; Lithostroton serves that mailbox. The new device then signs in with the device authorization grant. The existing device opens Lithostroton's approval page, which shows the same check code as the new device, so the user can compare the two before allowing it. After that, the existing device hands over its encryption secrets through the channel, so the new device is verified immediately.
+One of the two devices, the new one or one that is already signed in, shows a QR code, and the other scans it. The two devices set up an encrypted channel through a short-lived "rendezvous" mailbox on the homeserver; Lithostroton serves that mailbox. The new device then signs in with the device authorization grant. The existing device opens Lithostroton's approval page, which shows the same check code as the new device, so the user can compare the two before allowing it. After that, the existing device hands over its encryption secrets through the channel, so the new device is verified immediately.
 
 <figure>
 <picture>
 <source srcset="/images/sign-in/device-confirm-320-dark.png" media="(prefers-color-scheme: dark)">
-<img src="/images/sign-in/device-confirm-320.png" width="320" height="1169" alt="Lithostroton's page Sign in a device?: the check code SBNH-PNZH to compare with the new device, the app's name and website marked as unverified, what the device may do, and Allow and Deny buttons.">
+<img src="/images/sign-in/device-confirm-320.png" width="320" height="1169" alt="Lithostroton's page Sign in a device?: the check code DKJS-FXQC to compare with the new device, the app's name and website with a note that they are what the app says about itself, what the device may do, when to deny it, and Allow and Deny buttons.">
 </picture>
 <figcaption>Approving a new device: the user compares the check code before allowing it.</figcaption>
 </figure>
