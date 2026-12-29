@@ -20,7 +20,7 @@ The name is Greek: λιθόστρωτον, "paved with stones", a mosaic floor. 
 <source srcset="/images/sign-in/login-320-dark.png" media="(prefers-color-scheme: dark)">
 <img src="/images/sign-in/login-320.png" width="320" height="640" alt="Lithostroton's sign-in page for example.org: username or verified email address, password, a Sign in button, links to reset a forgotten password or create an account, and a button to sign in with an external provider called Example SSO.">
 </picture>
-<figcaption>Signing in.</figcaption>
+<figcaption>Signing in. If you come from an app, the page also says that it belongs to your server and which app you go back to.</figcaption>
 </figure>
 <figure>
 <picture>
@@ -101,7 +101,7 @@ Then it calls `Embedded::start(config, host, store)`, mounts the returned router
 | matrix-rust-sdk 0.21.0 and `oauth2` | Automated, against an Asaroton lab server running the current release, with a fresh account: registration, authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 with the code on the new and on the existing device; afterwards the existing device sees the new device as cross-signed. Device authorization grant and revocation with `oauth2` | 2026-12-18 |
 | matrix-rust-sdk 0.21.0 | Automated, against an Asaroton lab server on each storage in turn, PostgreSQL, SQLite and MySQL 8.4: authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 | 2026-12-23 |
 | Accessibility | axe-core in Chromium on every page, at 320 px width and at 200% text, light and dark: WCAG 2.2 AA | 2026-12-10 |
-| Test suite | About 230 automated unit and integration tests, one or more per security rule | 2026-12-27 |
+| Test suite | About 240 automated unit and integration tests, one or more per security rule | 2026-12-29 |
 
 It has been in use on a production homeserver, as part of Asaroton, since 2026-11-19. External identity providers have so far been tested against a local test provider in the test suite (2026-12-08), not yet with a real provider.
 
