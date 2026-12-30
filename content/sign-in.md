@@ -101,7 +101,7 @@ Then it calls `Embedded::start(config, host, store)`, mounts the returned router
 | matrix-rust-sdk 0.21.0 and `oauth2` | Automated, against an Asaroton lab server running the current release, with a fresh account: registration, authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 with the code on the new and on the existing device; afterwards the existing device sees the new device as cross-signed. Device authorization grant and revocation with `oauth2` | 2026-12-18 |
 | matrix-rust-sdk 0.21.0 | Automated, against an Asaroton lab server on each storage in turn, PostgreSQL, SQLite and MySQL 8.4: authorization code, refresh, sign-out, device-code sign-in, and QR sign-in over MSC4388 and MSC4108 | 2026-12-23 |
 | Accessibility | axe-core in Chromium on every page, at 320 px width and at 200% text, light and dark: WCAG 2.2 AA | 2026-12-10 |
-| Test suite | About 240 automated unit and integration tests, one or more per security rule | 2026-12-29 |
+| Test suite | About 250 automated unit and integration tests, one or more per security rule | 2026-12-29 |
 
 It has been in use on a production homeserver, as part of Asaroton, since 2026-11-19. External identity providers have so far been tested against a local test provider in the test suite (2026-12-08), not yet with a real provider.
 
